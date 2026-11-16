@@ -11,6 +11,7 @@
 - [How do I control the fans via the console or gcode? What are all the fan addresses?](#fan-control-console-gcode)
 - [How do I get root access?](#how-do-i-get-root-access)
 - [How do I keep the polar cooler tube from rubbing the glass?](#how-do-i-keep-the-polar-cooler-tube-from-rubbing-the-glass)
+- [How do I open the log ZIP exported from the touchscreen?](#how-do-i-open-the-log-zip-exported-from-the-touchscreen)
 - [How do I remove the output PTFE tube from the box hub?](#remove-output-ptfe-tube-box-hub)
 - [How do I set a Z offset?](#how-do-i-set-a-z-offset)
 - [How do I turn the polar cooler on and off via the console or gcode?](#polar-cooler-console-gcode)
@@ -121,6 +122,19 @@ See [this page](./ssh_os.md#root-access).
 ## How do I keep the polar cooler tube from rubbing the glass?
 
 You can use the included cable ties wrapped around the highest points on the tube as Qidi instructs, or [see the tube routing section here](./polar_cooler.md#tubing-rubs-on-glass).
+
+<a name="how-do-i-open-the-log-zip-exported-from-the-touchscreen"></a>
+## How do I open the log ZIP exported from the touchscreen?
+
+The archive the touchscreen app writes to a USB drive is AES-encrypted. The password is hardcoded in the touchscreen app, not something you set and not derived from your printer: `Qidi65519528`.
+
+Any zip tool that supports AES encryption (7-Zip, `7zz`, recent `unzip`) can open it:
+
+```bash
+7zz x -pQidi65519528 B89FD2CC8480627C_S5_log_..._enc.ZIP
+```
+
+The archive contains `logs/klippy.log`, `logs/moonraker.log`, `mks-dmesg.log`, the touchscreen app log, and the Moonraker database which should be enough to diagnose most problems without SSH access.
 
 <a name="remove-output-ptfe-tube-box-hub"></a>
 ## How do I remove the output PTFE tube from the box hub?
